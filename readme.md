@@ -50,6 +50,7 @@
     npm run start
     ```
 7. Run with Docker (optional)
+    
     To run both backend + MySQL inside Docker:
     ```
     docker-compose up --build
