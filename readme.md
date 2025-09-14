@@ -9,7 +9,7 @@
     ```
 3. Set up enviroment variables
     ```
-        cp .env.sample .env.development.local
+    cp .env.sample .env.development.local
     ```
     Then edit `.env.development.local` to match your local setup. Example:
     ```
@@ -25,7 +25,7 @@
     
     If you’re using Docker for development:
     ```
-        docker-compose up -d mysql
+    docker-compose up -d mysql
     ```
     This will spin up a `MySQL 8.0` container with your database.
     If you already have MySQL installed, make sure the credentials in `.env.development.local` match your instance.
@@ -63,3 +63,9 @@
 [Nodejs Express Typescript Setup](https://blog.logrocket.com/express-typescript-node/)
 
 [Token Based Authentication](https://medium.com/@gigi.shalamberidze2022/implementing-secure-authentication-authorization-in-express-js-with-jwt-typescript-and-prisma-087c90596889)
+
+[Automated Testing with jest and supertest](https://medium.com/@etosin70/automated-testing-with-jest-and-supertest-in-node-js-express-typescript-953683d3f5fb)
+
+[Unit Testing](https://medium.com/@vihangamallawaarachchi.dev/unit-testing-your-node-js-express-typescript-backend-c25761bbedc9)
+
+[Deployment to Railway](https://medium.com/@nimsara66/how-to-deploy-a-mern-application-to-railway-app-1f075685d02c)
