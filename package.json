@@ -6,7 +6,7 @@
   "types": "modules",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon --watch \"src/**/*.ts\" --exec ts-node src/server.ts",
+    "dev": "nodemon -r tsconfig-paths/register --watch \"src/**/*.ts\" --exec ts-node src/server.ts",
     "build": "tsc",
     "start": "node dist/server.js",
     "lint": "eslint 'src/**/*.ts'",
@@ -32,6 +32,7 @@
     "prettier": "^3.6.2",
     "prisma": "^6.16.0",
     "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
     "typescript": "^5.9.2"
   },
   "dependencies": {
