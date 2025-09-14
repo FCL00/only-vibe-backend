@@ -9,10 +9,10 @@ interface Config {
 }
 
 
-const config: Config = {
+const appConfig: Config = {
     host: process.env.APP_HOST as string,
     port: parseInt(process.env.APP_PORT as string),
     nodeEnv: process.env.NODE_ENV as string,
 }
 
-export default config;
+export default appConfig;
