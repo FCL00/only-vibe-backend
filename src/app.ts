@@ -1,15 +1,37 @@
-import express  from "express"
-import type {Request, Response} from "express"
+import express, { Express } from 'express';
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import authRoute from '@/routes/auth.route';
+import appConfig from './config/app.config';
 
-const app = express()
+export default class App {
+  private app: Express;
 
-app.use(express.json())
+  constructor() {
+    this.app = express();
+    this.initMiddlewares();
+    this.initRoutes();
+  }
 
+  private initMiddlewares() {
+    this.app.use(express.json());
+    this.app.use(cookieParser());
+    this.app.use(
+      cors({
+        origin: ['http://localhost:5173/', 'https://mywebsite.com'],
+        credentials: true,
+      }),
+    );
+  }
 
-app.get("/", async(_: Request, response: Response) => {
-    return response.json("Welcome to homepage")
-})
+  private initRoutes() {
+    this.app.use('/api/auth', authRoute);
+  }
 
-
-
-export default app
+  public start() {
+    const { host, port } = appConfig;
+    this.app.listen(port, host, () => {
+      console.log(`server is running on http://${host}/${port}`);
+    });
+  }
+}
