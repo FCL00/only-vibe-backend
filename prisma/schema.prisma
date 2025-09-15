@@ -18,6 +18,13 @@ enum Role {
   user
 }
 
+enum Visibility {
+  public
+  private
+  me
+  friends
+}
+
 model User {
   id                String      @id @default(cuid())
   username          String      @unique
@@ -27,4 +34,16 @@ model User {
   role              Role        @default(user)
   createdAt         DateTime    @default(now())
   updatedAt         DateTime    @updatedAt
+  posts             Post[]
+}
+
+model Post {
+  id                String      @id @default(cuid())
+  userId            String
+  user              User        @relation(fields: [userId], references: [id])
+  title             String
+  body              String
+  image             String?
+  video             String?
+  visibility        Visibility  @default(public)
 }
