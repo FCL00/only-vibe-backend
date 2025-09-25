@@ -35,6 +35,8 @@ model User {
   createdAt         DateTime    @default(now())
   updatedAt         DateTime    @updatedAt
   posts             Post[]
+  sentMessages      Message[]    @relation("SentMessages")
+  receivedMessages  Message[]    @relation("ReceivedMessages")
 }
 
 model Post {
@@ -43,7 +45,18 @@ model Post {
   user              User        @relation(fields: [userId], references: [id])
   title             String
   body              String
-  image             String?
-  video             String?
+  file              String?
+  upvote            Int         @default(0)
+  downvote          Int         @default(0)
   visibility        Visibility  @default(public)
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+}
+
+model Message {
+  id          String      @id @default(cuid())
+  senderId    String
+  sender      User        @relation("SentMessages", fields: [senderId], references: [id])
+  receiverId  String
+  receiver    User        @relation("ReceivedMessages", fields: [receiverId], references: [id])
 }
