@@ -4,7 +4,7 @@ import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
 export interface DecodedToken {
-  userId: number;
+  userId: string | number;
 }
 
 export class AuthMiddleware{
