@@ -3,6 +3,7 @@ import BaseRouter, { RouteConfig } from './router';
 import { AuthMiddleware } from '@/middleware/auth.middleware';
 import { ValidationMiddleware } from '@/middleware/validation.middleware';
 import { authSchema } from '@/validation/auth.schema';
+import { ArcjectMiddleware } from '@/middleware/arcjet.middleware';
 
 class AuthRouter extends BaseRouter {
   protected routes(): RouteConfig[] {
@@ -10,13 +11,17 @@ class AuthRouter extends BaseRouter {
       {
         method: 'post',
         path: '/sign-in',
-        middlewares: [ValidationMiddleware.validateBody(authSchema.signIn)],
+        middlewares: [
+          ArcjectMiddleware.arcjectProtection, 
+          ValidationMiddleware.validateBody(authSchema.signIn)],
         handler: AuthController.signIn,
       },
       {
         method: 'post',
         path: '/sign-up',
-        middlewares: [ValidationMiddleware.validateBody(authSchema.signUp)],
+        middlewares: [
+          ArcjectMiddleware.arcjectProtection, 
+          ValidationMiddleware.validateBody(authSchema.signUp)],
         handler: AuthController.signUp,
       },
       {
@@ -28,7 +33,9 @@ class AuthRouter extends BaseRouter {
       {
         method: 'post',
         path: '/sign-out',
-        middlewares: [AuthMiddleware.authenticatedUser],
+        middlewares: [
+          ArcjectMiddleware.arcjectProtection, 
+          AuthMiddleware.authenticatedUser],
         handler: AuthController.signOut,
       },
     ];
