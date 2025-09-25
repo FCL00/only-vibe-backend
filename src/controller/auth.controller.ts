@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { authConfig } from '@/config/auth.config';
 import bcrypt from 'bcryptjs';
 import { SendResponse } from '@/utils/response.utils';
+import { sendWelcomeEmail } from '@/email/email.handler';
 
 export default class AuthController {
   static signIn = async (req: Request, res: Response) => {
@@ -47,6 +48,7 @@ export default class AuthController {
       
       const hashedPassword = await bcrypt.hash(password, 10)
       const newUser = await authService.createUser({  username, email, password: hashedPassword })
+      await sendWelcomeEmail(email, username)
 
       return SendResponse.success(res, newUser, "Successfully sign-up")
     } catch(error) {
@@ -58,7 +60,8 @@ export default class AuthController {
 
   static signOut = async (req: Request, res: Response) => {
     try{ 
-      const userId = (req as any).user?.userId
+      const userId = (req as any).user?.userId as string
+      
       if(userId){
         await authService.setRefreshToken(userId, null)
       }
@@ -90,7 +93,7 @@ export default class AuthController {
 
       generateAccessToken(userId)
 
-      return SendResponse.success(res, null, "Access token refreshed successfully")
+      return SendResponse.success(res, user, "Access token refreshed successfully")
 
     } catch(error){
       console.error('Refresh token failed: ', error)
